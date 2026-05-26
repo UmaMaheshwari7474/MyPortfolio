@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Muthyala Uma Maheshwari - Computer Science student & aspiring Software Developer. Crafting modern digital experiences with full-stack capabilities.">
+    <title>Muthyala Uma Maheshwari | Portfolio</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="loader-logo">UM</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Mouse follow glow -->
+    <div id="mouse-glow" class="mouse-glow"></div>
+
+    <!-- Background Subtle Particles Grid -->
+    <div class="bg-grid-overlay"></div>
+    <div id="particles-container" class="particles-container"></div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">Uma Maheshwari</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#about" class="nav-item">About</a>
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#experience" class="nav-item">Journey</a>
+                <a href="#certifications" class="nav-item">Certifications</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content scroll-reveal">
+                <span class="hero-badge">Available for Opportunities</span>
+                <h1 class="hero-title">
+                    <span class="greeting">Hi, I am</span>
+                    <span class="name-gradient">Muthyala Uma Maheshwari</span>
+                </h1>
+                <p class="hero-tagline">Crafting Modern Digital Experiences with Code & Creativity.</p>
+                <p class="hero-intro">
+                    An enthusiastic Computer Science student and aspiring Software Developer specialized in building performant full-stack web applications. Dedicated to writing clean, maintainable code and solving real-world problems.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual scroll-reveal delay-200">
+                <div class="glow-orb"></div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="window-title">developer.js</span>
+                    </div>
+                    <pre class="window-body"><code><span class="keyword">const</span> developer = {
+  name: <span class="string">"Uma Maheshwari"</span>,
+  role: <span class="string">"Software Developer"</span>,
+  passions: [<span class="string">"Full-stack Web"</span>, <span class="string">"Cloud Platforms"</span>],
+  tools: [<span class="string">"MERN Stack"</span>, <span class="string">"Java"</span>, <span class="string">"SQL"</span>],
+  motto: <span class="string">"Code with purpose, design with passion."</span>
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card main-card scroll-reveal">
+                    <h3>Who I Am</h3>
+                    <p>I am a final-year Computer Science student with a strong academic foundation and a passion for engineering highly robust, user-centric software. My programming journey started with curiosity about how complex websites function, which quickly evolved into building end-to-end full-stack applications.</p>
+                    <p>I thrive on turning design details and high-level logic into beautiful, responsive web systems. I am highly interested in modern frameworks, cloud technologies, microservices architecture, and scalable design patterns.</p>
+                </div>
+                
+                <div class="about-card sub-card scroll-reveal delay-100">
+                    <h3>My Focus Areas</h3>
+                    <ul class="focus-list">
+                        <li>
+                            <div class="focus-icon">💻</div>
+                            <div>
+                                <strong>Frontend & UI/UX</strong>
+                                <p>Building polished interface experiences with modern reactivity and responsive design.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="focus-icon">⚙️</div>
+                            <div>
+                                <strong>Backend & Databases</strong>
+                                <p>Architecting secure APIs, database systems, and robust business logic layers.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="about-card sub-card scroll-reveal delay-200">
+                    <h3>Core Values</h3>
+                    <ul class="focus-list">
+                        <li>
+                            <div class="focus-icon">🚀</div>
+                            <div>
+                                <strong>Continuous Learning</strong>
+                                <p>Constantly exploring new tech stacks and methodologies to build better systems.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="focus-icon">🤝</div>
+                            <div>
+                                <strong>Teamwork & Integrity</strong>
+                                <p>Effective communicator ready to collaborate in agile, fast-paced teams.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="skills-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">Technical Expertise</h2>
+                <p class="section-subtitle">A curated set of technologies and tools I work with.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="skills-grid scroll-reveal">
+                <!-- Skill Category: Frontend -->
+                <div class="skills-category-card">
+                    <h4>Frontend Development</h4>
+                    <div class="skills-list">
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🅰️</span>
+                            <span class="skill-name">Angular</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🎨</span>
+                            <span class="skill-name">HTML5</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">💅</span>
+                            <span class="skill-name">CSS3 / Modern CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category: Backend -->
+                <div class="skills-category-card">
+                    <h4>Backend & APIs</h4>
+                    <div class="skills-list">
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🟢</span>
+                            <span class="skill-name">Node.js</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🚂</span>
+                            <span class="skill-name">Express.js</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🔌</span>
+                            <span class="skill-name">REST APIs</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🔑</span>
+                            <span class="skill-name">JWT Authentication</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Category: Databases & Core -->
+                <div class="skills-category-card">
+                    <h4>Languages & Databases</h4>
+                    <div class="skills-list">
+                        <div class="skill-capsule">
+                            <span class="skill-icon">☕</span>
+                            <span class="skill-name">Java</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🍃</span>
+                            <span class="skill-name">MongoDB</span>
+                        </div>
+                        <div class="skill-capsule">
+                            <span class="skill-icon">🛢️</span>
+                            <span class="skill-name">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="projects-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Real-world applications showcasing my technical skills.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="projects-grid" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto;">
+                <!-- Project: Student Study Planner -->
+                <div class="project-card scroll-reveal">
+                    <div class="project-image-placeholder">
+                        <div class="project-art art-1">
+                            <span>📅 Study Planner</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Student Study Planner</h3>
+                        <p class="project-desc">An interactive productivity platform designed to help students schedule tasks, set learning goals, and optimize study times. Features dynamic progress bars, task prioritizations, exam trackers, and local persistence for offline reliability.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3 / Grid</span>
+                            <span class="tech-tag">Vanilla JS</span>
+                            <span class="tech-tag">LocalStorage</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/UmaMaheshwari7474/Student-Study-Planner" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                                GitHub
+                            </a>
+                            <a href="https://student-study-planner-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                                <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Experience Section (Learning Journey) -->
+        <section id="experience" class="experience-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">My Journey</h2>
+                <p class="section-subtitle">Academic accomplishments and technical milestones.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 - Present</span>
+                        <h3 class="timeline-title">Academic Growth & Core CS</h3>
+                        <p class="timeline-role">Computer Science & Engineering Student</p>
+                        <p class="timeline-desc">Focused on core algorithms, object-oriented concepts, database systems, and data structures. Excelled in design methodologies and systems fundamentals.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item scroll-reveal delay-100">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024</span>
+                        <h3 class="timeline-title">Self-Learning & Frameworks</h3>
+                        <p class="timeline-role">Full-Stack Exploration</p>
+                        <p class="timeline-desc">Self-studied Javascript frameworks, REST API concepts, secure user authentication systems (JWT), and Angular frontend structure to build end-to-end applications.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item scroll-reveal delay-200">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025</span>
+                        <h3 class="timeline-title">Academic & Team Projects</h3>
+                        <p class="timeline-role">Lead Developer / Contributor</p>
+                        <p class="timeline-desc">Collaborated with classmates to build a web-based management portal. Integrated MongoDB schemas, implemented secure API endpoints, and led project lifecycle documentation.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item scroll-reveal delay-300">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Future Scope</span>
+                        <h3 class="timeline-title">Software Development Internship</h3>
+                        <p class="timeline-role">Open to Opportunities</p>
+                        <p class="timeline-desc">Actively seeking an internship or entry-level software development role to apply code architecture, problem-solving skills, and learn modern pipeline tooling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Certifications Section -->
+        <section id="certifications" class="certifications-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">Certifications</h2>
+                <p class="section-subtitle">Academic honors, technical courses, and specializations.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="certifications-grid" style="grid-template-columns: 1fr; max-width: 500px; margin: 0 auto;">
+                <!-- Cert: Computer Networks & Internet Protocol -->
+                <div class="cert-card scroll-reveal">
+                    <div class="cert-icon">🌐</div>
+                    <h3 class="cert-title">Computer Networks & Internet Protocol</h3>
+                    <p class="cert-issuer">NPTEL / Academic Certification</p>
+                    <p class="cert-desc">Detailed study of TCP/IP protocol suites, congestion routing algorithms, socket communication structures, subnets, DNS routing, and routing integrity.</p>
+                    <a href="assets/Computer%20Networks%20And%20Internet%20Protocol.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="margin-top: 16px; width: 100%;">View Certificate</a>
+                    <div class="cert-glow"></div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 8. Contact Section -->
+        <section id="contact" class="contact-section section-padding">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's discuss opportunities, collaboration, or software development.</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info scroll-reveal">
+                    <h3>Contact Information</h3>
+                    <p>I am looking for professional opportunities in software developer roles. Reach out and let's construct great systems together.</p>
+                    
+                    <div class="contact-details">
+                        <a href="mailto:umamaheshwari@example.com" class="contact-detail-item">
+                            <span class="icon">📧</span>
+                            <div>
+                                <span>Email</span>
+                                <strong>umamaheshwari@example.com</strong>
+                            </div>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-detail-item">
+                            <span class="icon">👔</span>
+                            <div>
+                                <span>LinkedIn</span>
+                                <strong>linkedin.com/in/umamaheshwari</strong>
+                            </div>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-detail-item">
+                            <span class="icon">💻</span>
+                            <div>
+                                <span>GitHub</span>
+                                <strong>github.com/umamaheshwari</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-container scroll-reveal delay-100">
+                    <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Replace YOUR_ACCESS_KEY_HERE with your real key from web3forms.com -->
+                        <input type="hidden" name="access_key" value="a3eefa9a-575c-455a-9b23-9c23e5e17ed5">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required placeholder="Job Opportunity">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Hi Uma, I'd like to talk to you about a role..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <span>Send Message</span>
+                            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        </button>
+                    </form>
+                    <div id="form-success" class="form-message success-message">
+                        Message sent successfully! Thank you for reaching out.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Muthyala Uma Maheshwari. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
