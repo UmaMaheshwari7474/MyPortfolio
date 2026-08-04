@@ -10,6 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollReveal();
     initParticles();
     initContactForm();
+    initScrollProgress();
+    initBackToTop();
+    initStatsCounter();
 });
 
 /**
@@ -20,11 +23,10 @@ function initLoader() {
     if (!loader) return;
 
     window.addEventListener("load", () => {
-        // Allow loading animation to complete smoothly
         setTimeout(() => {
             loader.style.opacity = "0";
             loader.style.visibility = "hidden";
-        }, 1200);
+        }, 1000);
     });
 
     // Fallback if load event takes too long
@@ -33,7 +35,7 @@ function initLoader() {
             loader.style.opacity = "0";
             loader.style.visibility = "hidden";
         }
-    }, 4000);
+    }, 3000);
 }
 
 /**
@@ -43,7 +45,6 @@ function initMouseGlow() {
     const glow = document.getElementById("mouse-glow");
     if (!glow) return;
 
-    // Throttle cursor positioning
     let ticking = false;
 
     window.addEventListener("mousemove", (e) => {
@@ -72,7 +73,6 @@ function initMobileNav() {
         links.classList.toggle("active");
     });
 
-    // Close menu when clicking a link
     links.querySelectorAll("a").forEach(item => {
         item.addEventListener("click", () => {
             toggle.classList.remove("active");
@@ -93,13 +93,12 @@ function initScrollReveal() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("revealed");
-                // Stop observing once revealed
                 observer.unobserve(entry.target);
             }
         });
     }, {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px"
     });
 
     revealElements.forEach(el => observer.observe(el));
@@ -120,16 +119,16 @@ function initParticles() {
     let height = (canvas.height = window.innerHeight);
 
     const particles = [];
-    const particleCount = Math.min(40, Math.floor((width * height) / 40000)); // Adaptive count
+    const particleCount = Math.min(30, Math.floor((width * height) / 50000));
 
     class Particle {
         constructor() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
             this.size = Math.random() * 1.5 + 0.5;
-            this.speedX = Math.random() * 0.15 - 0.075;
-            this.speedY = Math.random() * 0.15 - 0.075;
-            this.opacity = Math.random() * 0.4 + 0.1;
+            this.speedX = Math.random() * 0.1 - 0.05;
+            this.speedY = Math.random() * 0.1 - 0.05;
+            this.opacity = Math.random() * 0.3 + 0.08;
         }
 
         update() {
@@ -141,14 +140,14 @@ function initParticles() {
         }
 
         draw() {
-            ctx.fillStyle = `rgba(168, 85, 247, ${this.opacity})`;
+            // Updated to cyan accent color rgba(6, 182, 212)
+            ctx.fillStyle = `rgba(6, 182, 212, ${this.opacity})`;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
         }
     }
 
-    // Initialize particles
     for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
     }
@@ -164,7 +163,6 @@ function initParticles() {
 
     animate();
 
-    // Handle Resize
     window.addEventListener("resize", () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
@@ -172,7 +170,7 @@ function initParticles() {
 }
 
 /**
- * 6. Contact Form Success Validation Mockup
+ * 6. Contact Form Web3Forms Integration
  */
 function initContactForm() {
     const form = document.getElementById("contact-form");
@@ -220,4 +218,112 @@ function initContactForm() {
             });
         }
     });
+}
+
+/**
+ * 7. Scroll Progress Bar
+ */
+function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress-bar");
+    if (!bar) return;
+
+    window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        bar.style.width = `${progress}%`;
+    });
+}
+
+/**
+ * 8. Back to Top Button
+ */
+function initBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+            btn.classList.add("visible");
+        } else {
+            btn.classList.remove("visible");
+        }
+    });
+
+    btn.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+
+/**
+ * 9. Project Filtering Tab Logic
+ */
+function filterProjects(category) {
+    const cards = document.querySelectorAll(".project-large-card");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    // Update active class on filter buttons
+    buttons.forEach(btn => {
+        if (btn.getAttribute("onclick").includes(`'${category}'`)) {
+            btn.classList.add("active");
+        } else {
+            btn.classList.remove("active");
+        }
+    });
+
+    cards.forEach(card => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+            card.style.display = "grid";
+            // Soft trigger opacity
+            setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "scale(1)";
+            }, 50);
+        } else {
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95)";
+            setTimeout(() => {
+                card.style.display = "none";
+            }, 300);
+        }
+    });
+}
+
+// Make filterProjects function globally accessible
+window.filterProjects = filterProjects;
+
+/**
+ * 10. LeetCode Animated Counter Logic
+ */
+function initStatsCounter() {
+    const counterElement = document.getElementById("leetcode-counter");
+    if (!counterElement) return;
+
+    const target = parseInt(counterElement.getAttribute("data-count"));
+    let counted = false;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !counted) {
+                counted = true;
+                let current = 0;
+                const increment = Math.ceil(target / 80); // Rate of change
+                const interval = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counterElement.textContent = target + "+";
+                        clearInterval(interval);
+                    } else {
+                        counterElement.textContent = current;
+                    }
+                }, 20);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    observer.observe(counterElement);
 }
