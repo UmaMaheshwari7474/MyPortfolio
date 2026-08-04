@@ -182,6 +182,11 @@ function initContactForm() {
         e.preventDefault();
 
         const name = document.getElementById("name").value.trim();
+        const nameRegex = /^[A-Za-z\s]+$/;
+        if (!nameRegex.test(name)) {
+            alert("Name should only contain letters and spaces.");
+            return;
+        }
         const email = document.getElementById("email").value.trim();
         const subject = document.getElementById("subject").value.trim();
         const message = document.getElementById("message").value.trim();
