@@ -280,8 +280,9 @@ function filterProjects(category) {
     });
 
     cards.forEach(card => {
-        const cardCat = card.getAttribute("data-category");
-        if (category === "all" || cardCat === category) {
+        const cardCat = card.getAttribute("data-category") || "";
+        const matches = (category === "all") || cardCat.split(" ").includes(category);
+        if (matches) {
             card.style.display = "grid";
             // Soft trigger opacity
             setTimeout(() => {
